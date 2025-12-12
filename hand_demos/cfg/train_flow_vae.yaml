@@ -1,0 +1,19 @@
+hydra:
+  searchpath:
+    - pkg://robot_learning.cfg
+
+name: flow_vae
+hp_name: flow_vae_nt-${data.num_trajs}_t-${env.env_id}_s-${seed}_lr-${optimizer.params.lr}_kl-${model.kl_weight}
+
+num_updates: 50_000
+log_terminal_every: 500
+run_eval_rollouts: False
+log_rollout_videos: False
+
+data:
+  data_type: transitions
+
+defaults:
+  - base
+  - model: vae
+  - _self_

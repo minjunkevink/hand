@@ -1,0 +1,37 @@
+hydra:
+  searchpath:
+    - pkg://robot_learning.cfg
+
+name: bc_ac
+hp_name: ${name}_retrieval_m-${method}_K-${K}_N-${N}_d-${data.ds_name}_exp-${data.with_expert}_s-${seed}_${env.hp_name}_lr-${optimizer.params.lr}
+
+num_updates: 100_000
+log_terminal_every: 100
+run_eval_rollouts: True
+log_rollout_videos: True
+
+# retrieval cfgs
+retrieval: True
+method: 2d #  methods: STRAP, 2D, 3D
+K: 250
+N: 6
+# weighted_loss: False
+
+# just expert no retrieved
+expert: False
+
+use_separate_gripper: False
+
+data:
+  data_type: n_step
+  seq_len: 10
+
+  # retrieval cfgs
+  with_expert: False
+  retrieval: ${retrieval}
+  two_step_retrieval: False
+
+defaults:
+  - base
+  - model/policy@model: ac_transformer
+  - _self_

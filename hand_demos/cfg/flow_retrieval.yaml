@@ -1,0 +1,47 @@
+hydra:
+  searchpath:
+    - pkg://robot_learning.cfg
+
+hp_name: flow_retrieval_K-${K}_N-${N}_t-${query_task}_exp-${with_expert}
+seed: 521 
+
+ckpt_step: null
+ckpt_file: null
+
+# flow retrieval cfgs
+N: 6                                    # query trajs
+K: 100                                  # number of retrieved trajectories
+query_feature_type: flow                # flow
+query_source: expert                    # expert
+with_expert: True
+seq_len: 10                             # seq_len for action chunking, used to retrieve chunks rather than states
+
+# data cfgs
+dataset_name: robot
+query_task: pick_up_green_block_expert
+other_tasks: [play,play1,play2,play_carrot,play_carrot1,play_carrot2,play_carrot3,play_carrot4]
+query_files: null
+
+save_imgs: True
+save_costs: True
+save_dataset: False
+# TODO: unsure if this is needed
+save_flow: False
+
+debug: False
+image_size: ${env.image_shape}
+precompute_embeddings: False
+embedding_model: resnet18
+resnet_feature_map_layer: layer4
+
+use_wandb: False
+wandb:
+  entity: clvr
+  project: hand-demos-retrieval
+  name: ${hp_name}
+
+run_id: 0000
+
+defaults:
+  - local: default
+  - env: robot

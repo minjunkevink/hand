@@ -1,0 +1,49 @@
+hydra:
+  searchpath:
+    - pkg://robot_learning.cfg
+
+hp_name: flow_retrieval_K-${K}_N-${N}_t-${query_task}_exp-${with_expert}
+query_task: close_drawer
+seed: 521 
+
+ckpt_step: null
+ckpt_file: null
+
+# flow retrieval cfgs
+N: 6                                    # query trajs
+K: 100                                  # number of retrieved trajectories
+query_feature_type: flow                # flow
+query_source: expert                    # expert
+with_expert: True
+seq_len: 10                             # seq_len for action chunking, used to retrieve chunks rather than states
+
+# data cfgs
+data_dir: /scr2/shared/hand_demos/datasets/calvin/training
+
+query_env: D+0
+play_envs: [A+0, B+0, C+0]
+
+save_imgs: True
+save_costs: True
+save_dataset: False
+# TODO: unsure if this is needed
+save_flow: False
+
+dataset_name: calvin
+env_name: ${env.env_name}
+
+debug: False
+image_size: ${env.image_shape}
+precompute_embeddings: False
+
+use_wandb: False
+wandb:
+  entity: clvr
+  project: hand-demos-retrieval
+  name: ${hp_name}
+
+run_id: 0000
+
+defaults:
+  - local: default
+  - env: calvin

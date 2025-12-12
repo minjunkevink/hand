@@ -1,0 +1,45 @@
+# TODO: fix the paths
+sam_path: null
+sam2_checkpoint: checkpoints/sam2.1_hiera_large.pt
+model_cfg: configs/sam2.1/sam2.1_hiera_l.yaml
+model_id: IDEA-Research/grounding-dino-tiny
+
+# `video_dir` a directory of JPEG frames with filenames like `<frame_index>.jpg`
+video_dir: notebooks/videos/robot
+video_file: data/videos/2024-09-21_13-26-56_raw_traj_group0_traj0.mp4
+
+# setup the input image and text prompt for SAM 2 and Grounding DINO
+    # VERY important: text queries need to be lowercased + end with a dot
+text: "robot." # TODO: this should change based on env
+device: cuda
+
+base_path: null
+save_path: null
+cotracker_ckpt: null
+seg_mask_file: data/videos/segm_mask.npy
+grid_size: 10
+
+save_tracking_video: False
+tracking_dir: results
+tracking_filename: segm_grid
+max_query_points: 40
+
+# paths to add data keys to
+data_dirs: null
+embedding_model: 'radio-g'  # Options: 'r3m', 'resnet50', 'radio-h', etc.
+
+compute_embeddings: True
+
+# gmflow
+k: 1 # timesteps between frames for flow prediction
+inference_size: [480, 480] # Use larger inference size for better quality
+model_path: null
+
+gmflow:
+  feature_channels: 128
+  num_scales: 1
+  upscale_factor: 4
+  num_head: 1
+  attention_type: "swin"
+  ffn_dim_expansion: 4
+  num_transformer_layers: 6

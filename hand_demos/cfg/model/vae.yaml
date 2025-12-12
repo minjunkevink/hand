@@ -1,0 +1,21 @@
+hydra:
+  searchpath:
+    - pkg://robot_learning.cfg
+
+name: vae
+
+# flow input
+nc: 2
+in_planes: 200
+
+# vae
+hidden_dim: 256
+kl_weight: 0.0001
+log_std_max: 15
+log_std_min: -4
+
+input_modalities:
+  - states
+
+defaults:
+  - _self_
